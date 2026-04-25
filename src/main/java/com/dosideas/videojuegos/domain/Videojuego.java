@@ -4,11 +4,20 @@
  */
 package com.dosideas.videojuegos.domain;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+
 /**
  *
  * @author Ricardo
  */
+@Entity
 public class Videojuego {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    private int id;    
     private String nombre;
     private String descripcion;
     private String imagenUrl;
@@ -19,7 +28,22 @@ public class Videojuego {
         this.imagenUrl = imagenUrl;
     }
 
+    public Videojuego(int id, String nombre, String descripcion, String imagenUrl) {
+        this.id = id;
+        this.nombre = nombre;
+        this.descripcion = descripcion;
+        this.imagenUrl = imagenUrl;
+    }
+
     public Videojuego() {
+    }
+    
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
     }
 
     public String getNombre() {
