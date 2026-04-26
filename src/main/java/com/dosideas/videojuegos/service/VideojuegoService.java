@@ -24,16 +24,25 @@ public class VideojuegoService {
     }
     
     public List<Videojuego> buscarDestacados(){
-       return videojuegoRepository.buscarTodos();
+        return videojuegoRepository.buscarTodos();
     }
     
     /**
-     * Retorna una lista de juegos por id del distribuidor.
-     * 
+     * Retorna una lista de videojuegos por id. del distribuidor
      * @param distribuidorId
      * @return 
      */
     public List<Videojuego> buscarPorDistribuidor(int distribuidorId){
         return videojuegoRepository.buscarPorDistribuidor(distribuidorId);
+    }
+    
+    /**
+     * Realiza una consulta a la bd para buscar
+     * videojuegos por nombre
+     * @param consulta
+     * @return 
+     */
+    public List<Videojuego> buscar(String consulta){
+        return videojuegoRepository.buscar(consulta);
     }
 }

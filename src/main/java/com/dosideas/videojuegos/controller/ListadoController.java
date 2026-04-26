@@ -10,6 +10,7 @@ import java.util.List;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 import com.dosideas.videojuegos.service.VideojuegoService;
+import org.springframework.web.bind.annotation.RequestParam;
 
 /**
  *
@@ -30,10 +31,11 @@ public class ListadoController {
         
         model.addAttribute("videojuegos", destacados);
         
-        return "listado";
+        return "listado.html";
     }
+    
     /**
-     * Retorna lista de elementos segun el distribuidor
+     * Retorna una lista de elementos según el distribuidor
      * @param distribuidorId
      * @param model
      * @return 
@@ -41,6 +43,19 @@ public class ListadoController {
     @RequestMapping("/videojuegosPorDistribuidor")
     public String listarVideojuegosPorDistribuidor(int distribuidorId, Model model){
         List<Videojuego> juegos = videojuegoService.buscarPorDistribuidor(distribuidorId);
+        model.addAttribute("videojuegos", juegos);
+        return "listado.html";
+    }
+    
+    /**
+     * Permite realizar búsquedas de videojuegos por el nombre
+     * @param consulta
+     * @param model
+     * @return 
+     */
+    @RequestMapping("/buscar")
+    public String buscar(String consulta, Model model){
+        List<Videojuego> juegos = videojuegoService.buscar(consulta);
         model.addAttribute("videojuegos", juegos);
         return "listado.html";
     }
