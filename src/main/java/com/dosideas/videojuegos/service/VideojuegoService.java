@@ -6,7 +6,6 @@ package com.dosideas.videojuegos.service;
 
 import com.dosideas.videojuegos.domain.Videojuego;
 import com.dosideas.videojuegos.repository.VideojuegoRepository;
-import java.util.ArrayList;
 import java.util.List;
 import org.springframework.stereotype.Service;
 
@@ -44,5 +43,14 @@ public class VideojuegoService {
      */
     public List<Videojuego> buscar(String consulta){
         return videojuegoRepository.buscar(consulta);
+    }
+    
+    /**
+     * Guardar un videojuego en la bd
+     * @param videojuego
+     * @return 
+     */
+    public Videojuego guardar(Videojuego videojuego){
+        return videojuegoRepository.save(videojuego);
     }
 }
