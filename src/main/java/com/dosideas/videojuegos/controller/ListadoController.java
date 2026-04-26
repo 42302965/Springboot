@@ -54,7 +54,7 @@ public class ListadoController {
      * @return 
      */
     @RequestMapping("/buscar")
-    public String buscar(String consulta, Model model){
+    public String buscar(@RequestParam("q") String consulta, Model model){
         List<Videojuego> juegos = videojuegoService.buscar(consulta);
         model.addAttribute("videojuegos", juegos);
         return "listado.html";
