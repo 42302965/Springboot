@@ -41,6 +41,13 @@
                             <label for="imagenUrl">Url de la imagen</label>
                             <input type="text" class="form-control" id="imagenUrl" placeholder="Url de la imagen">
                         </div>
+                        <div class="form-group">
+                            <label for="distribuidor">Distribuidor</label>
+                            <select class="form-control" id="distribuidor">
+                                <option th:each="distribuidor: ${distribuidores}" 
+                                        th:value="${distribuidor.id}" th:text="${distribuidor.nombre}"></option>
+                            </select>
+                        </div>
                         <button type="submit" class="btn btn-primary">Guardar</button>
                     </form>
                 </div>
