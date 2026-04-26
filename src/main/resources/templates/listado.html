@@ -15,7 +15,7 @@
         <!-- As a link -->
         <nav class="navbar navbar-dark bg-dark">
             <a class="navbar-brand" th:href="@{/}">
-                <img src="img/video_game.png" width="30" height="30" alt="Logo">
+                <img th:src="@{/img/video_game.png}" width="30" height="30" alt="Logo">
                 Tienda VJ
             </a>
             <form th:action="@{/buscar}" class="form-inline my-2 my-lg-0">
@@ -43,7 +43,7 @@
                             <p th:text="${juego.descripcion}" class="card-text"></p>                            
                         </div>
                         <div class="card-footer text-muted">
-                            <a href="#" class="btn btn-primary">Ver Detalles</a>
+                            <a th:href="@{/buscarVideojuegoPorId(videojuegoId=${juego.id})}" class="btn btn-primary">Ver Detalles</a>
                         </div>
                     </div>
                 </div>
