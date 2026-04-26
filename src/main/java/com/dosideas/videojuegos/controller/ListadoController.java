@@ -32,4 +32,16 @@ public class ListadoController {
         
         return "listado";
     }
+    /**
+     * Retorna lista de elementos segun el distribuidor
+     * @param distribuidorId
+     * @param model
+     * @return 
+     */
+    @RequestMapping("/videojuegosPorDistribuidor")
+    public String listarVideojuegosPorDistribuidor(int distribuidorId, Model model){
+        List<Videojuego> juegos = videojuegoService.buscarPorDistribuidor(distribuidorId);
+        model.addAttribute("videojuegos", juegos);
+        return "listado.html";
+    }
 }

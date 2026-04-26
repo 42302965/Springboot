@@ -14,12 +14,11 @@
     <body>
         <!-- As a link -->
         <nav class="navbar navbar-dark bg-dark">
-            <a class="navbar-brand" href="#">
+            <a class="navbar-brand" th:href="@{/}">
                 <img src="img/video_game.png" width="30" height="30" alt="Logo">
                 Tienda VJ
             </a>
         </nav>
-
         <div class="container mt-5 vj-destacados">
             <div class="row">
                 <div th:each="juego : ${videojuegos}" class="col-md-3 mb-3">
@@ -28,7 +27,8 @@
                         <div class="card-body">
                             <h5 th:text="${juego.nombre}" class="card-title"></h5>
                             <p>
-                                <span class="badge badge-pill badge-warning" th:text="${juego.distribuidor.nombre}"></span>
+                                <a th:href="@{/videojuegosPorDistribuidor(distribuidorId=${juego.distribuidor.id})}" 
+                                   class="badge badge-pill badge-warning" th:text="${juego.distribuidor.nombre}"></a>
                             </p>
                             <p th:text="${juego.descripcion}" class="card-text"></p>                            
                         </div>
@@ -39,8 +39,6 @@
                 </div>
             </div>
         </div> 
-        
-        
 
         <!-- Optional JavaScript -->
         <!-- jQuery first, then Popper.js, then Bootstrap JS -->

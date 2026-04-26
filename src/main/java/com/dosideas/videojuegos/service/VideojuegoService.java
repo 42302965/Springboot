@@ -23,9 +23,17 @@ public class VideojuegoService {
         this.videojuegoRepository = videojuegoRepository;
     }
     
-    
-    
     public List<Videojuego> buscarDestacados(){
        return videojuegoRepository.buscarTodos();
+    }
+    
+    /**
+     * Retorna una lista de juegos por id del distribuidor.
+     * 
+     * @param distribuidorId
+     * @return 
+     */
+    public List<Videojuego> buscarPorDistribuidor(int distribuidorId){
+        return videojuegoRepository.buscarPorDistribuidor(distribuidorId);
     }
 }
